@@ -1,6 +1,7 @@
 # Drivers independent of any windowing system. Shared by the Linux port and
 # the Windows port; the Linux target links only this subset.
 
+# Keep this set aligned with the portable Poll* calls in src/linux/devices_linux.cpp.
 set(WB_PORTABLE_DRIVERS
     glorious.cpp
     kysona.cpp
@@ -12,7 +13,13 @@ set(WB_PORTABLE_DRIVERS
     hyperx.cpp
     playstation.cpp
     coolermaster.cpp
-    finalmouse.cpp)
+    finalmouse.cpp
+    zebronics.cpp
+    keychron.cpp
+    lamzu.cpp
+    aula.cpp
+    ninjutso.cpp
+    rapoo.cpp)
 
 list(TRANSFORM WB_PORTABLE_DRIVERS PREPEND "${CMAKE_CURRENT_SOURCE_DIR}/")
 
