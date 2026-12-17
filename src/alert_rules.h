@@ -7,7 +7,7 @@
 #include <string>
 
 namespace alerts {
-constexpr int kDefaultThreshold = 15;
+constexpr int kDefaultThreshold = 20;
 constexpr int kUseDefault = -2;   // no per-device override persisted
 constexpr int kDisabled = -1;     // notifications disabled for this device
 constexpr int kThresholds[] = {5, 10, 15, 20, 25, 30, 35, 40};
@@ -25,9 +25,11 @@ inline int OverrideFor(const std::map<std::wstring, int>& overrides, const std::
     return it == overrides.end() ? kUseDefault : it->second;
 }
 
-inline int EffectiveThreshold(const std::map<std::wstring, int>& overrides, const std::wstring& key) {
+// defaultThreshold: the "Default battery alert" level, used when the device has no override.
+inline int EffectiveThreshold(const std::map<std::wstring, int>& overrides, const std::wstring& key,
+                              int defaultThreshold = kDefaultThreshold) {
     int value = OverrideFor(overrides, key);
-    return value == kUseDefault ? kDefaultThreshold : value;
+    return value == kUseDefault ? defaultThreshold : value;
 }
 
 // This is invoked only for a fresh poll result. Unknown, sleeping and disconnected

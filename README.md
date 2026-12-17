@@ -30,36 +30,39 @@ Battery levels of your wireless mouse, headset, keyboard and controller, right o
 - **Tiny**: a ~350 KB app using about 2 MB of RAM. It's plain C++/Win32, with no runtime and no background service, and supports per-user installation without administrator rights.
 - **Vendor apps usually aren't required**: most drivers query devices directly. Some headsets use the bundled [HeadsetControl](https://github.com/Sapd/HeadsetControl) helper. Device-specific setup, firmware patches and conflicts with vendor apps are described in the table and [Limitations](#limitations).
 - **Many brands**: Logitech, Razer, SteelSeries, Corsair, HyperX, Glorious, Jabra, JBL, PlayStation and Xbox controllers, Samsung Galaxy Buds, any Bluetooth device Windows knows a battery level for, and every headset the bundled [HeadsetControl](https://github.com/Sapd/HeadsetControl) supports.
+- **Unknown devices (experimental, off by default)**: *Try to read unknown devices* in the menu reads devices no driver knows when their HID layout matches a protocol family several brands share (Compx, Raigor, Nordic, BLK, Airoha RACE and more). It only sends battery queries, backs off from devices that stay silent, and never touches controllers or devices known to misbehave.
+- **Saves controller battery (optional)**: *Disconnect idle Bluetooth controllers* closes the Bluetooth link of a game controller nobody has touched for 10 to 60 minutes. It's off by default; see [Disconnect idle Bluetooth controllers](#disconnect-idle-bluetooth-controllers).
+- **Per-app volume**: *App volumes...* in the menu (or a shortcut) opens a small mixer by the clock with the master volume and every app that has sound, each with a slider and a mute button; the Now Playing strip gets a speaker button and mouse-wheel volume for the app that is playing. See [App volumes](#app-volumes).
+- **Now playing (optional)**: cover art, title and media buttons for whatever Windows is playing, next to the battery levels, anywhere along the taskbar, on any monitor's taskbar, or floating on the desktop where you drag it. See [Now playing](#now-playing).
 
 ## Display
 
 **On the taskbar (default):** `🎧 30%  🖱 93%` next to the notification area, drawn with the Windows icon font.
-
-- **Low battery:** a red number means 15% or less.
+- **Low battery:** a red number means 20% or less.
 - **Charging:** a blue ⚡ appears next to the number. Once the device is fully charged and still on power, it turns into a green ✓.
-- **Asleep:** dimmed text means the device is asleep and the last known value is shown. Turn off _Dim sleeping devices_ in the menu to keep that value at full brightness.
-- **Disconnected (optional):** turn on _Show disconnected devices_ to display a dimmed `×` for devices whose driver explicitly reports an offline wireless link. This does not infer disconnection from a missed battery poll; the default remains to hide offline devices.
+- **Asleep:** dimmed text means the device is asleep and the last known value is shown. Turn off *Dim sleeping devices* in the menu to keep that value at full brightness.
+- **Disconnected (optional):** turn on *Show disconnected devices* to display a dimmed `×` for devices whose driver explicitly reports an offline wireless link. This does not infer disconnection from a missed battery poll; the default remains to hide offline devices.
 - **Two devices of one kind:** with two mice (or two controllers...) both would get the same icon, so each one gets a tiny caption of up to 3 letters in the corner of its icon, taken from its name (`MX`, `PRO`), or a number when the names do not tell them apart. A device that is alone in its kind shows no caption.
-- **Theme:** it follows light/dark mode and DPI scaling.
-- **Transparent taskbar themes** (e.g. Windhawk's Taskbar Styler): turn on _Background behind taskbar text_ in the menu to keep the text readable over the wallpaper.
-- **Several monitors:** the widget shows on every monitor's taskbar, next to its clock, so it stays visible while a game runs fullscreen. _Show the widget on_ in the menu picks _All monitors_, _Main monitor only_, or one display (e.g. only _Display 3_).
-- **More display options:** _Icons above percentages_ stacks each icon over its level to save width; _Brand colors_ shows known brands in their color (Razer green, HyperX red, ...) with a small level bar; two devices of the same kind get a tiny caption so they can be told apart; left and right taskbars get a column of devices.
-- **Languages:** English, العربية, Deutsch, Español, فارسی, Français, עברית, 日本語, 한국어, Magyar, Polski, Português (Brasil), Русский, Svenska, Tiếng Việt, ภาษาไทย, Türkçe, Українська, 简体中文 and 繁體中文. The app follows the Windows display language; _Language_ in the menu picks another one. See [Translations](#translations) to add or improve a language.
+- **Theme:** it follows light/dark mode and DPI scaling. With *Show accent colour on Start and taskbar* turned on in Windows, the hover card and tooltip take the taskbar's accent colour (with readable text), like the notification area's flyouts.
+- **Transparent taskbar themes** (e.g. Windhawk's Taskbar Styler): turn on *Background behind taskbar text* in the menu to keep the text readable over the wallpaper.
+- **Several monitors:** the widget shows on every monitor's taskbar, next to its clock, so it stays visible while a game runs fullscreen. *Position on the taskbar → Show the widget on* in *Display settings* picks *All monitors*, *Main monitor only*, or one display (e.g. only *Display 3*). **DisplayFusion (untested):** while DisplayFusion shows its own taskbars, *Show the widget on* also offers *Also on DisplayFusion taskbars* (off by default), which puts the strip on DisplayFusion's taskbars on monitors without a Windows taskbar, near the right end of the bar.
+- **More display options:** *Battery style* in *Display settings* picks *Icon*, *Icon (compact, percentage)* (each icon over its level, to save width), *Icon (compact, bar)* (each icon over its level bar only, no number), *Ring* (the device icon inside a ring that fills with the charge), *Tray (device icon)* or *Tray (battery percentage)* (tray icons, below); every level has a thin bar under it (blue while charging, red when low); *Brand colors* shows known brands in their color (Razer green, HyperX red, ...); two devices of the same kind get a tiny caption so they can be told apart; left and right taskbars get a column of devices.
+- **Languages:** English, العربية, Deutsch, Español, فارسی, Français, עברית, 日本語, 한국어, Magyar, O'zbekcha, Polski, Português (Brasil), Русский, Svenska, Tiếng Việt, ภาษาไทย, Türkçe, Українська, 简体中文 and 繁體中文. The app follows the Windows display language; *Language* in the menu picks another one. See [Translations](#translations) to add or improve a language.
 - **Brand colors:** devices of 15 known brands get their maker's color, with a soft glow and a thin level bar under the
   percentage: Razer green, Logitech blue, SteelSeries orange, Corsair yellow, HyperX / ROG / ZOWIE red, PlayStation,
-  Xbox, Samsung, Apple, Jabra, JBL, Cooler Master and Steam. Each color has a dark- and a light-taskbar shade. The brand
+  Xbox, Samsung, Apple, Jabra, JBL, Cooler Master, Steam and 8BitDo (purple-pink). Each color has a dark- and a light-taskbar shade. The brand
   comes from the driver that found the device, then the vendor ID, then the name; colors and rules are in
-  `src/brands.cpp`. Turn it off with _Brand colors_ in the menu.
+  `src/brands.cpp`. The ring style uses the same colors and glow for its icons (a device's own color still comes first). Turn it off with *Brand colors* in the menu.
 
-**Tray icons:** one icon per device with the number drawn in it, plus a "Low battery" notification at 15%. The app switches to this automatically when the taskbar is vertical or can't be found.
+**Tray icons** (*Battery style → Tray (battery percentage)*): one icon per device with the number drawn in it (or, with *Tray (device icon)*, the device's symbol over a level bar), plus a "Low battery" notification at 20%. The app switches to this automatically when the taskbar is vertical or can't be found.
 
-**MyDockFinder (experimental):** while MyDockFinder is running, _Display settings_ offers _Show on MyDockFinder_. The strip then sits left of MyFinder's system indicators on its bar and picks light or dark glyphs to match. It finds the indicators by having MyFinder draw its own bar in memory (no screen capture), so unusual themes or future MyDockFinder versions may throw the alignment off.
+**MyDockFinder (experimental):** while MyDockFinder is running, *Display settings → Battery style* offers *Show on MyDockFinder*. The strip then sits left of MyFinder's system indicators on its bar and picks light or dark glyphs to match. It finds the indicators by having MyFinder draw its own bar in memory (no screen capture), so unusual themes or future MyDockFinder versions may throw the alignment off.
 
-**Moving the strip:** drag it along the taskbar to the left of its usual spot; it stays there. _Position on the taskbar_ in the menu sets the same distance.
+**Moving the strip:** drag it anywhere on any taskbar, for example from next to the clock to the left end, or onto another monitor's taskbar. It snaps to the nearest free spot there (never over the tray, the task buttons or other widgets) and stays there after a restart (`WidgetAlong`). Dropped on another monitor's taskbar, it moves to that monitor (*Show the widget on* follows), and the main taskbar shows it while that monitor is unplugged. Let go anywhere else and it goes back. A spot chosen under *Position on the taskbar*, or one of the left-end options, replaces the dragged spot.
 
-**Custom device names:** open the device submenu and select _Rename device..._ to set a name
+**Custom device names:** open the device submenu and select *Rename device...* to set a name
 (up to 64 characters). The name is shown in the taskbar widget's tooltip/caption,
-tray tooltip and notifications, and the device menu. Use _Reset to original name_
+tray tooltip and notifications, and the device menu. Use *Reset to original name*
 to restore the driver's name. Names are stored locally in the current user's
 Windows registry (`Software\WirelessBattery`, `DeviceAliases`), using the stable
 device key. Renaming never changes driver matching, protocol queries, or `--list` /
@@ -70,10 +73,13 @@ Hover for details. Click for the menu: every device (click one to hide or show i
 ## Smart Battery Alerts (experimental)
 
 You can set a **per-device low-battery notification threshold** from each device's
-submenu: **Battery alerts** → _Use default (15%)_, _Disable notifications_,
-or one of 5%, 10%, 15%, 20%, 25%, 30%, 35%, 40%. The existing 15% default stays
-unchanged unless you choose an override. Settings are stored by device key in
+submenu: **Battery alerts** → *Use default*, *Disable notifications*,
+or one of 5%, 10%, 15%, 20%, 25%, 30%, 35%, 40%. Settings are stored by device key in
 the current user's Windows registry (`Software\WirelessBattery`, `AlertThresholds`).
+
+The default is 20%. **Default battery alert** in the main menu changes it (Off or
+5–40%) for every device on *Use default*; *Use this level for all devices* removes
+the per-device levels. It is stored as `DefaultAlertThreshold`.
 
 An alert is triggered only from a real, fresh 0–100% battery reading when the
 device is connected, awake and not charging. An alert is issued once, and will
@@ -86,20 +92,77 @@ Both taskbar-widget and tray-icon modes support notifications. Since Windows
 needs a notification-area icon to display a legacy balloon, widget mode may
 show a temporary notification icon for up to one minute after an alert.
 Widget colours and the low-battery highlight still use the project's
-original global 15% threshold, independently of the notification setting.
+fixed 20% threshold, independently of the notification setting.
 
-Two more warnings follow the first one during the same discharge: **10%** (when the threshold is above 10%) and **5%**. Turn them off with **Warn again at 10% and 5%** in the menu. **Notify when fully charged** says once per charge when a charging device is seen reaching full; a device that is already full when the app starts says nothing.
+Two more warnings follow the first one during the same discharge: **10%** (when the threshold is above 10%) and **5%**. Turn them off with **Warn again at 10% and 5%** under **Warn when...** in the menu, which holds every notification setting. **Notify when fully charged** says once per charge when a charging device is seen reaching full; a device that is already full when the app starts says nothing.
+
+## Now playing
+
+**Display settings > Show what is playing on the taskbar** (off by default) puts what Windows says is playing into the taskbar, just left of the battery levels (or of the tray icons): the cover art (or video thumbnail), the title, the artist or channel (or the app, when there is none), and previous, play/pause and next buttons. It works with anything that reports to the Windows media controls (the media flyout above the volume slider): YouTube, Netflix, Spotify or Apple Music in Chrome, Edge or Firefox, and desktop apps such as Spotify, Apple Music or Media Player. A button the source does not offer is greyed out (many sites have no *next* for a single video). It follows the session the media keys control and updates from Windows' change events, without polling, and hides when nothing is playing. **Display settings > Now Playing position** chooses where it goes: next to the battery levels (the default), at the left end of the taskbar, right after the taskbar apps, or centred in the free space; and, with more than one monitor, on the main taskbar, one other monitor's taskbar, or every taskbar (the monitor is remembered by its device path, and the main taskbar shows it while that monitor is unplugged). It never covers the battery strip, the task buttons, the Widgets button or (with *Make room for other taskbar widgets*) other apps' widgets: when its spot has no room it hides until there is. It works on right-to-left taskbars, and on a left / right taskbar it becomes a narrow column with the art and the buttons. **Float on the desktop** makes it a small always-on-top window instead: drag it by the cover art or the empty area to anywhere on any monitor (the buttons still click). The strip on the taskbar drags the same way: drop it anywhere on any monitor's taskbar and it stays at the nearest free spot there (**Where you dragged it**), or drop it on the desktop to float it; drag a floating strip onto a taskbar to put it back. Its place is saved per monitor, relative to the work area, so it keeps its corner when the resolution changes and comes back on screen when a monitor is gone; **Lock position** stops dragging and **Reset position** puts it back in the bottom-right corner of the main monitor (after a drag onto a taskbar: next to the battery levels). The choices are saved in `Software\WirelessBattery` (`NowPlayingPanel`, `NowPlayingSpot`, `NowPlayingMonitor`, `NowPlayingFloat`, `NowPlayingAlong`, `NowPlayingLocked`).
+
+**Volume of the playing app:** while the app that is playing also has sound in the Windows mixer, the strip shows a speaker button after *next*. Click it for a slider with that app's volume and mute button; the mouse wheel anywhere over the strip changes that app's volume (2% per notch), and resting the mouse on the button shows the level. The media source is matched to its app's audio sessions by process (the browser for YouTube, Spotify for Spotify); when nothing matches, the button is left out.
+
+## App volumes
+
+**App volumes...** in the menu opens a compact mixer at the clock's corner of the screen: the default playback device's master volume at the top, then one row per app that has an audio session (icon, name, a 0-100 slider and a mute button), like Windows' Volume Mixer but one click away. An app's processes count as one app (all of Chrome's tabs are one *Google Chrome* row), Windows' own sounds are *System sounds*, and apps on every playback device are listed. It updates live from Windows' notifications, so apps appear when they start making sound and changes made elsewhere (the Windows mixer, the app itself) show up; nothing polls the audio devices, and changing a level or mute does not interrupt playback.
+
+Drag or click a slider, turn the mouse wheel over it, or use the keyboard: Up / Down or Tab to pick a row, Left / Right (1%), Page Up / Page Down (10%), Home / End, Space or M to mute. A click outside or Esc closes it. It follows the taskbar's light or dark look and accent colour and the monitor's scaling. *Volume mixer* at the bottom opens Windows' own mixer.
+
+A keyboard shortcut can open it too: in **Keyboard shortcuts...** choose *Open app volumes* (suggested **Ctrl+Alt+Shift+V**).
+
+Or give it its own tray icon: **Show a volume mixer icon in the tray** (off by default, `MixerTrayIcon`) adds a speaker icon that shows the master volume. Left-click it to open the mixer, turn the mouse wheel over it to change the master volume, middle-click to mute.
+
+**Remember app volumes** (the check box at the bottom, off by default, `RememberAppVolumes`) keeps each app's last level, by exe name, in `AppVolumes` and puts it back when that app starts a new audio session. Windows usually restores app levels itself; this helps when it doesn't (for example after an app update moves it to a new folder).
 
 ## Battery history & insights
 
-Right-click a device in the taskbar widget or tray menu and choose **Battery history...**.
-The native, DPI-aware viewer (it follows the Windows light/dark theme) shows recorded battery levels with connected sample lines over the last **24 hours**, **7 days**, or **30 days**, along with the latest reading, lowest/highest level, change in percentage points, and sample count. You can clear the selected device's history from the viewer.
+Click a device in the taskbar widget or tray, or right-click and choose **Battery history...**.
+The native, DPI-aware viewer (it follows the Windows light/dark theme) shows recorded battery levels with connected sample lines over the last **24 hours**, **7 days**, or **30 days**, along with the latest reading, lowest/highest level, change in percentage points, and sample count. You can clear the selected device's history from the viewer, or every device's with **Clear all battery history** in the main menu.
 
 History is recorded **locally only** for connected, awake devices reporting a numeric percentage. Readings are sampled at most once every 30 minutes per device (except charging-state transitions, with a 60-second minimum). Data is kept for up to 30 days and the local file is kept under about 2 MB. The app never probes hardware beyond its existing polling, sends no history data over the network, and makes a conservative, approximate time-to-empty estimate from recent discharge observations only. At least four points, two hours, a three-percentage-point decline, a fresh reading and a stable discharge segment are required. Charging, old readings or insufficient data suppress the estimate; device-reported runtime is not available. The estimate is not a guarantee. Missing chart data is shown as gaps, not interpolated.
 
-Turn off **Record battery history** in the menu to stop saving readings; what was already saved stays until you clear it in the viewer. The file is stored in `%LOCALAPPDATA%\WirelessBattery\battery_history.tsv`. Its device identities are encoded (not encrypted); the file is local to your Windows account. In `--demo`, the chart uses synthetic data that is never saved. **Note:** history starts collecting only after this feature is installed and the app has been running for a while.
+Turn off **Record battery history** in the menu to stop saving readings; what was already saved stays until you clear it. The file is stored in `%LOCALAPPDATA%\WirelessBattery\battery_history.tsv`. Its device identities are encoded (not encrypted); the file is local to your Windows account. In `--demo`, the chart uses synthetic data that is never saved. **Note:** history starts collecting only after this feature is installed and the app has been running for a while.
 
 **Device dashboard...** (main menu, or **View in dashboard...** in a device's submenu) opens a window with all devices: an overview with each device's level and drain rate, a details tab (drain rate, full-charge runtime, battery health where the hardware reports its design capacity, each earbud and the case on their own, a 7-day trend and recent charging sessions), a side-by-side comparison of drain rates, and the charging-session history. Charging sessions are recorded locally while **Record battery history** is on.
+
+## Microphone and headset mute
+
+**Microphone and headset mute** in the menu turns on two global shortcuts (both off by default): **Ctrl+Alt+Shift+M** mutes or unmutes the default microphone, and **Ctrl+Alt+Shift+D** mutes or unmutes the default playback device (deafen the headset). They work in any app and set both the default and the default communications device, so voice chat apps follow. A quiet notification shows the new state. Ctrl+Alt+Shift is used because Ctrl+Alt is AltGr on many keyboard layouts and shortcuts such as Ctrl+K belong to apps; if another app already owns a combination, BatteryHub says so instead of taking it.
+
+**Keyboard shortcuts...** (in the main menu) opens a window to change the keys and add more shortcuts:
+
+- **Change the keys:** select a shortcut, click the *Keys* box, press the new combination and click *Save to the selected one*. Tick or untick a shortcut to turn it on or off. A combination needs Ctrl or Alt, so normal typing is never taken.
+- **Shortcuts for one device:** choose *Mute a device* to mute or unmute a particular microphone or speaker/headset (not just the Windows default), or *Make a device the default* to switch Windows' default playback or recording device to it, e.g. one shortcut for the headset and one for the speakers. A device that is unplugged keeps its shortcut and works again when it comes back.
+- **Switch output device with one key:** choose *Switch output device*, tick two or more speakers or headsets and keep (or change) the suggested **Ctrl+Alt+Shift+O**. Each press makes the next ticked device the Windows default, in the listed order: with two it toggles, e.g. headset and monitor speakers, with more it cycles. If the current default isn't ticked, the first press goes to the first one. Unplugged or disabled devices are skipped, and if fewer than two are there a notice says so. It sets the default, communications and multimedia device together, so Discord and games follow, and a quiet notification shows *Output: device name*. Devices are kept by their Windows id, so a renamed device still works. *Switch input device* (suggested **Ctrl+Alt+Shift+I**) does the same for microphones. While an output switch shortcut exists, the submenu also shows the current output; click it to switch.
+- **Is it already used?** While you press keys, the line next to the box says whether they are free, whether Windows or a running app already holds them, or whether Windows or a common app (Discord, Teams, Zoom, browsers, Xbox Game Bar, NVIDIA and AMD overlays, Steam, PowerToys) uses them. The search box below lists those shortcuts: type keys (`Ctrl+Alt+M`, or just `Win+Shift` for every shortcut with those keys) or words (`screenshot`, `discord`). The Windows entries come from Microsoft's [Keyboard shortcuts in Windows](https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec) page; the descriptions are in English.
+
+Shortcuts are saved in `Software\WirelessBattery` (`Hotkeys`). Earlier `MicMuteHotkey` / `DeafenHotkey` choices carry over.
+
+**Show the microphone state next to the devices** (same submenu, off by default, `MicInWidget`; taskbar widget mode) adds the microphone to the strip with your devices: the microphone and *On*, or crossed out in red and *Muted*. Click it to mute or unmute; clicking a device still opens the menu.
+
+**Show the microphone state in the tray** (same submenu, off by default, `MicTrayIcon`) adds a microphone icon to the notification area, in both display modes: a microphone with a green bar while it is on, crossed out in red while it is muted, dimmed when there is no microphone. Click it to mute or unmute; right-click opens the menu. It follows every change to the Windows mute setting, whoever makes it (the hotkey, Windows sound settings, a headset that mutes through Windows), and switches along when the default microphone changes. Apps that only mute themselves, such as Discord's own mute button, don't change it. Windows 11 may put a new icon in the hidden-icons overflow at first; drag it to the taskbar to keep it in view.
+
+## Disconnect idle Bluetooth controllers
+
+**Disconnect idle Bluetooth controllers** in the menu (off by default, `IdleControllerDisconnectMinutes`) disconnects a Bluetooth game controller after **10, 15, 30 or 60 minutes without input**, so a pad left on the desk doesn't drain its battery. A notification says which one ("Disconnected DualSense after 15 min idle"). The controller stays paired: press its home / PS button to reconnect.
+
+- **Which controllers:** only game controllers BatteryHub lists that are connected over Bluetooth and expose a standard gamepad HID collection there: DualSense / DualSense Edge / DualShock 4, Xbox Wireless controllers, Switch Pro-compatible pads, 8BitDo and other controllers in Bluetooth HID mode. Mice, keyboards, headsets and controllers on a 2.4 GHz dongle, the Xbox Wireless adapter or USB are never touched. A controller that can't be matched to its Bluetooth link without doubt is left alone.
+- **What counts as input:** buttons, sticks (beyond a small dead zone, so stick drift doesn't count), triggers and the D-pad, read from the controller's own input reports with a read-only handle (games still get every report). Battery readings and anything BatteryHub asks for never count, and nothing is sent to the controller. While a game or Steam has switched a controller to a vendor report format (for example a DualSense in Steam's full-report mode), its reports change all the time, so it counts as busy and is never disconnected. A controller whose input can't be read is never disconnected either.
+- **How:** BatteryHub asks the PC's Bluetooth radio to drop the link (`IOCTL_BTH_DISCONNECT_DEVICE` with the controller's address). That needs no administrator rights and never unpairs the controller. Time while the PC sleeps doesn't count. If the radio refuses (possible for controllers on Bluetooth LE, such as Xbox controllers with newer firmware), the failure is logged and the controller simply stays connected.
+- **Exceptions:** *Never disconnect this controller when idle* in a controller's own submenu keeps that one connected.
+- With `--trace`, every controller watched, every disconnect and every failure is written to `%TEMP%\wirelessbattery-trace.log`.
+
+## Headset settings (HeadsetControl, opt-in)
+
+**Headset controls (HeadsetControl)** in the menu (off by default, `HeadsetControls`) adds a **Headset settings** submenu to each headset that the bundled [HeadsetControl](https://github.com/Sapd/HeadsetControl) recognises. It only lists what HeadsetControl reports the headset can do:
+
+- **Lights**: on / off (`-l`)
+- **Sidetone**: off / low / medium / high (`-s 0/32/64/128`, HeadsetControl scales this to the headset's own range)
+- **Auto power-off**: never / 10 / 30 / 60 / 90 min (`-i`)
+- **Voice prompts**: on / off (`-v`)
+- **Equalizer preset**: the headset's built-in presets (`-p`)
+
+This is the one exception to BatteryHub's read-only rule. Automatic polling stays read-only; a setting is sent only when you click it, as `headsetcontrol.exe -d VID:PID <option> <value>` with fixed values from the menu (hidden window, 15 s timeout, exit code checked), and a notification says whether it worked. Nothing is sent at startup, on a timer or after a reconnect. The capability list comes from the battery poll HeadsetControl already runs, so turning the option on sends no extra commands by itself. Most headsets don't report these values back, so the tick shows the last value chosen in BatteryHub, not a reading. With `--trace`, each command and its result are written to the trace log. A headset read by a built-in driver gets the submenu when HeadsetControl also lists exactly one headset with its vendor id.
 
 ## Supported devices
 
@@ -238,10 +301,11 @@ These reports cover the listed connection modes and behaviors; battery confirmat
 - Rapoo VT3 Max Gen 2 (receiver `24AE:1417` and USB cable `24AE:4617`; see the table for other models and their test status, and [Rapoo protocol notes](docs/rapoo.md))
 - Redragon M916 Pro 1K (receiver `3554:F55D`)
 - Taidu TSG808 (receiver `3554:F5D5`)
-- Redragon M915RGB-WL (receiver `25A7:FA07`; other Areson models are untested, see [Areson protocol notes](docs/areson.md))
+- Redragon M915RGB-WL and Storm Pro M808-KS (receiver `25A7:FA07`; other Areson models are untested, see [Areson protocol notes](docs/areson.md))
 - SteelSeries Rival 650 Wireless (receiver `1038:1726` and USB cable `1038:172B`)
 - HECATE G5M PRO (receiver `35BB:D3FB`)
 - WLMouse YING Magnesium (8K receiver `36A7:A874`)
+- WLMouse Beast X Mini Pro (8K receiver `36A7:A868`, 1K receiver `36A7:A882` and USB cable `36A7:A869`)
 - ATK N9 Ultra (receiver `373B:1204`)
 - Corsair Scimitar Elite SE Wireless (Slipstream receiver `1B1C:2B00`)
 - DAREU EM901X (receiver `260D:1074` and USB cable `260D:1090`; battery tested on both, receiver dock/undock charging transitions tested; sleep/wake untested)
@@ -249,6 +313,7 @@ These reports cover the listed connection modes and behaviors; battery confirmat
 - DAREU EK75 Pro (receiver `260D:0042` and USB cable `260D:0046`; battery reading and charging flag tested on both)
 - Jabra Evolve3 75 on a Link 390 (`0B0E:2E51`)
 - MCHOSE G3 V2 (receiver `3837:4245` and USB cable `3837:418C`)
+- MCHOSE V9 Turbo+ (2.4 GHz dongle `3837:600A`)
 - AJAZZ AK820 MAX (dongle `05AC:024F`)
 - AirPods Pro 3 (Bluetooth, model `2027`)
 - Sprime PM1 (receiver `1915:AC1C`)
@@ -265,6 +330,7 @@ These reports cover the listed connection modes and behaviors; battery confirmat
 - Finalmouse UltralightX (dongle `361D:0100`)
 - Finalmouse Starlight X (on its dongle)
 - Fantech Raigor III (dongle `1EA7:0066`; charging not reported by the firmware)
+- Solakaka SM809 Pro (receiver `04F3:026F` and USB cable `04F3:026E`, including charging and the switched-off state)
 - HyperX Cloud Stinger Core Wireless (PlayStation receiver `0951:1713`; charging untested)
 - HyperX Cloud Core Wireless DTS (receiver `0951:173F`; full-charge level untested)
 - MSI VERSA 300 ELITE WIRELESS (dongle `0DB0:9E22`; charging and sleep handling untested)
@@ -282,9 +348,12 @@ These reports cover the listed connection modes and behaviors; battery confirmat
 - Chimera V2 (receiver `3554:F512`; battery level and charging read)
 - Machenike L7 Arctic / L7 Mix (`248A:FF4C` receiver and `248A:FF4E` cable), including charging and cable/receiver duplicate suppression. Bluetooth and low-battery/full-charge boundaries were not hardware-tested.
 - MCHOSE V9 Pro 2 (`3837:6011` dongle); battery level read, charging and sleep untested.
+- AULA F99 MAX on its `05AC:024F` 2.4 GHz receiver (product string `F99 MAX Dongle`), with its own AULA HUB query (level and charging flag), from a MyFinder hardware capture ([issue #1158](https://github.com/wushuai0802/myfinder-device-battery/issues/1158)).
 - EPOMAKER EA75 on its `05AC:024F` 2.4 GHz receiver, using the existing SONiX driver from [PR #60](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/pull/60). Battery percentage, receiver reconnection and power-on recovery were verified. Charging indication and wired battery reporting are not supported by this driver; Bluetooth battery reporting was not tested. The reported percentage can jump to 100% when USB power is attached, which is not a reliable charging indicator.
 - SteelSeries Aerox 3 Wireless CS2 Dragon Lore Edition (receiver `1038:1878` and USB cable `1038:187A`), including charging, switching off (the last level stays, dimmed) and with SteelSeries GG running; GG only shows a three-step bar, which the level matched.
 - RAWM Leviathan V4 (RAWM HS Receiver `1915:2346`; battery level read, charging untested).
+- MCHOSE G98 V2 (receiver `41E4:2004`): battery level, model name from command 0x05, receiver reconnection after a keyboard nap and charging transitions were verified. The receiver reports a fixed 50 while the cable is in, so the last real level is kept with the charging mark. M HUB shows the level in 10% steps (raw 69 read as 70); this driver shows the raw value. Bluetooth and wired modes are not covered.
+- VXE Mad R (1K receiver `373B:104D` and USB cable `373B:103F`): battery percentage, millivolts and wired charging flag verified.
 
 **Hardware coverage:** Devices without recorded hardware confirmation are implemented from protocol documentation and other projects. Fantech Raigor II WG10 is still untested (it shares the tested Raigor III's `1EA7:0066` dongle and collection). If you own an untested device, please report whether it works by [opening an issue](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/issues).
 
@@ -339,7 +408,8 @@ and runs it only if its SHA-256 is the one in the signed list (and the one GitHu
 then updates the existing installation. Settings and startup preference are
 preserved, and the app reopens after installation. An installation for all users can ask for
 administrator permission. **Release notes** opens the official release page; **Later** keeps
-your current version. Portable copies offer the release page for downloading the ZIP manually.
+your current version. Portable copies offer the release page for downloading the ZIP manually,
+and copies installed with Scoop (running from a `scoop\apps` folder) say to run `scoop update batteryhub`.
 
 Checks contact GitHub's public API without an account or token. No device or battery information
 is sent. Offline failures and GitHub rate limits leave battery monitoring running; a previously
@@ -433,28 +503,34 @@ The official repository's version tags build with `CHANNEL=stable`; local builds
 `BatteryHub.exe` on its own also works. Without `headsetcontrol.exe` next to it (or on `PATH`) you
 just lose the extra headsets.
 
-## Linux (experimental)
+## Linux
 
-A Linux build sits alongside the Windows app. It uses the same vendor drivers with a hidraw-based
-HID backend and a GTK4 StatusNotifierItem tray icon; the Windows code path is unchanged.
+A Linux build sits alongside the Windows app. It runs the same vendor drivers, in the same order, with a
+hidraw-based HID backend and a GTK4 StatusNotifierItem tray icon; the Windows code path is unchanged.
+On top of the vendor drivers it reads ATK RS7 / N9 mice over `/dev/ttyACM*`, Samsung Galaxy Buds and
+Nothing Ear / CMF Buds over Bluetooth RFCOMM, and falls back to `/sys/class/power_supply`, UPower,
+BlueZ and standard HID battery reports for everything else. The tray menu has the battery history
+viewer, renaming, per-device alerts, the check interval, brand colors and the language choice.
 All Linux-only files are in `linux/` and `src/linux/`, and `build-linux.sh` builds it (Windows keeps using `build.bat`).
 
-|                 | Fedora                                    | Ubuntu / Debian                               |
-| --------------- | ----------------------------------------- | --------------------------------------------- |
-| Compiler & make | `sudo dnf install gcc-c++ make`           | `sudo apt install g++ make`                   |
-| GTK4 + Cairo    | `sudo dnf install gtk4-devel cairo-devel` | `sudo apt install libgtk-4-dev libcairo2-dev` |
+| | Fedora | Ubuntu / Debian |
+|---|---|---|
+| Compiler & make | `sudo dnf install gcc-c++ make` | `sudo apt install g++ make` |
+| GTK4 + Cairo | `sudo dnf install gtk4-devel cairo-devel` | `sudo apt install libgtk-4-dev libcairo2-dev` |
 
-No extra HID library is needed (hidraw is used directly).
+No extra HID or Bluetooth library is needed (hidraw and `AF_BLUETOOTH` sockets are used directly).
 
 ```sh
 ./build-linux.sh
-./build-linux.sh test         # unit test for the HID report-descriptor parser
+./build-linux.sh test         # portable unit, protocol and driver tests
 ./wireless-battery --list     # print detected levels and exit
-./wireless-battery --dump     # list HID collections
+./wireless-battery --json     # print the devices as JSON and exit
+./wireless-battery --dump     # list HID collections and the power/UPower/BlueZ readings
+./wireless-battery --history  # open the battery history viewer
 ./wireless-battery --quit     # close the running tray instance
 ```
 
-HID access needs a udev rule, otherwise the app starts but finds no devices:
+HID access needs a udev rule, otherwise the app only shows the kernel/UPower/BlueZ fallback levels:
 
 ```sh
 sudo cp linux/70-wireless-battery.rules /etc/udev/rules.d/
@@ -469,28 +545,33 @@ prefix ensures that `uaccess` is applied before systemd's
 
 The tray icon works natively on KDE Plasma; GNOME needs an AppIndicator host such as
 `gnome-shell-extension-appindicator`. The optional launcher is `linux/wireless-battery.desktop`
-(install it plus `linux/wireless-battery.svg` and the binary into `~/.local/`).
+(install it plus `linux/wireless-battery.svg` and the binary into `~/.local/`). Settings are kept in
+`~/.config/wireless-battery/config.ini` and battery history in `~/.local/share/wireless-battery/`.
 
-Phase 1 covers Logitech, Razer, SteelSeries, Corsair, HyperX, PlayStation, Cooler Master, Glorious,
-Finalmouse, Keychron, Ninjutso, Rapoo, Zebronics (3554:FC0A) and the shared Kysona/Pulsar/ATK/G-Wolves
-protocols. Bluetooth/UPower fallbacks, HeadsetControl and the remaining vendors are planned follow-up phases.
+Not on Linux yet: AirPods, Phone Link, Sony / Marshall / Soundcore / JBL speaker Bluetooth readers,
+the GameSir Cyclone Pro over Bluetooth LE, Sony INZONE headsets, the Logitech G435 over Bluetooth,
+the NuPhy Halo96, ArmorX and the Xbox (XInput) fallback.
 
 ## Limitations
 
 - **Crowded taskbars:** with a very full centered Windows 11 taskbar, the app buttons can reach the widget. On Windows 10 the task-button area is narrowed automatically.
 - **Phones:** read from a file Phone Link writes for the Start menu companion card, which is not a documented API and may change with Phone Link updates. The phone shows while Phone Link reports it as connected; a card older than 3 hours is shown dimmed. The card also says when the phone is charging, which shows as the charging bolt.
 - **Razer HyperSpeed Multi-Device:** compatible receivers can report the mouse and keyboard separately, even when one sleeps. See [receiver protocol and tested hardware](docs/razer_hyperspeed.md).
-- **Sleeping devices:** a device that is asleep may not answer. Its last value stays visible, dimmed unless _Dim sleeping devices_ is turned off in the menu. Logitech receivers drop sleeping devices from the link, so their last value is kept for 30 minutes.
+- **Sleeping devices:** a device that is asleep may not answer. Its last value stays visible, dimmed unless *Dim sleeping devices* is turned off in the menu. Logitech receivers drop sleeping devices from the link, so their last value is kept for 30 minutes.
 - **Logitech mice on the `046D:C542` receiver** (C-U0019 "Wireless Receiver", shipped with the M280 and some M185 / M190 / M220): this receiver does not speak HID++. It exposes only a standard mouse and one vendor feature report (ID 5, 7 bytes), with no HID++ short or long reports, so the Logitech driver has nothing to ask and the mouse is not listed. [Solaar](https://github.com/pwr-Solaar/Solaar/issues/1835) does not support it for the same reason, and no battery query for it is documented.
+- **KM901 Wireless Keyboard and Mouse Combo** (2.4 GHz receiver `00DA:8510`, "Wireless Receiver"): the receiver exposes only standard mouse, keyboard, media-key and system-control collections plus one vendor feature report (ID 5, 8 bytes, usage page `FF00`). That report read the same with the mouse switched on and off, so it does not appear to carry the battery, and no battery query for this receiver is known. The app lists it as seen but not supported.
 - **HECATE G2 Wireless 7.1 headset** (2.4 GHz dongle `35BB:A009` / `A209`): no battery query for its dongle is documented yet, so it is not read. A USB capture while the HECATE software shows the headset battery (see CONTRIBUTING.md) is the way to add it.
 - **Keychron keyboards:** with stock firmware they only report their battery over Bluetooth (shown via the Bluetooth support). Over the 2.4 GHz receiver or the cable they need firmware with the battery patch ([docs/keychron_keyboard_firmware/README.md](docs/keychron_keyboard_firmware/README.md)); updating the keyboard from Keychron Launcher removes it. Keychron mice are supported.
-- **Weltrend / XiiSound USB-audio receivers (`040B:0897`):** a generic wireless headset dongle sold under many brands (Havit Fuxi-H3 / Fuxi-H7, Redragon H510-PRO / H848 / H878, SIGNO WP-601, "H2002d Pro" and others). Besides audio and media keys it only has a vendor HID channel with no known battery query, so the app does not read these receivers. If the headset also has Bluetooth, connect it that way to see its level (shown via the Bluetooth support when Windows reports one).
+- **Weltrend / XiiSound USB-audio receivers (`040B:0897`):** a generic wireless headset dongle sold under many brands (Havit Fuxi-H3 / Fuxi-H7, Redragon H510-PRO / H848 / H878, SIGNO WP-601, "H2002d Pro" and others). Besides audio and media keys it only has a vendor HID channel with no known battery query, so the app does not read these receivers. HAVIT support confirmed that the Fuxi-H3 dongle does not pass the headset's battery level to the PC at all, and the only commands on that channel are firmware update and DRM checks ([#1056](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/issues/1056)). If the headset also has Bluetooth, connect it that way to see its level (shown via the Bluetooth support when Windows reports one).
 - **Hator Rockfall 3 TKL Wireless keyboard:** on its 2.4 GHz receiver (`379A:0300`, the same ID it shows when wired) there is no known battery query. The keyboard is configured through VIA only (Hator Hub does not recognise it), and stock VIA has no battery command. If the keyboard has Bluetooth, connect it that way to see its level (shown via the Bluetooth support when Windows reports one).
 - **Victrix Pro BFG Reloaded (PC):** its 2.4 GHz dongle (`0E6F:0258`) shows up in Windows as a wired Xbox 360 pad, so XInput reports no battery, and no battery query is known for its vendor channel. A review of the PS/PC edition reports that Victrix Control Hub shows no battery on PC either and that the controller only signals low battery by blinking its logo.
 - **BigBigWon Armor X Pro:** on the dongle it poses as a wired Xbox pad that is always full, so the real level is read over its Bluetooth side. Windows Bluetooth must be on and the phone app disconnected. Its Bluetooth signal is weak, so reads often fail; the last value stays dimmed for up to 30 minutes. It sends no charging flag, so the charging bolt shows only once the level keeps rising for a few minutes. The dongle shares its USB ID (045E:0B12) with the Xbox Series controller, so once an Armor X has been heard, a real Xbox Series controller on USB is hidden too.
-- **Baseus AeQur GH02 and A4Tech Bloody MR710 headsets (and other headsets on the same Actions 2.4 GHz dongle):** the dongle (`10D6:4802` on the GH02, `10D6:4801` on the MR710, BINNUNE BW06 and G06-BT, Actions chip) only carries audio, media keys and the chip's firmware-update channel, not the battery. Connect the headset over Bluetooth to see its level (shown via the Bluetooth support when Windows reports one).
+- **Baseus AeQur GH02 and A4Tech Bloody MR710 headsets (and other headsets on the same Actions 2.4 GHz dongle):** the dongle (`10D6:4802` on the GH02, `10D6:4801` on the MR710, BINNUNE BW06, G06-BT and the Middle Rabbit SW4 Pro earbuds, Actions chip) only carries audio, media keys and the chip's firmware-update channel, not the battery. Connect the headset over Bluetooth to see its level (shown via the Bluetooth support when Windows reports one).
+- **HyperX Cloud Jet (`03F0:03C0`), MAONO DM40 Wireless (`352F:0405`) and OXS GH02 (`3654:1332`):** no battery query is documented for these receivers, and their vendor collections differ from the supported HyperX and MAONO ones, so they are not read. A USB capture while the vendor app (NGENUITY, MAONO Link) shows the battery, or the output of `BatteryHub.exe --dump` for the OXS GH02 (see CONTRIBUTING.md), is the way to add them.
 - **Weikav Lucky65 v1 keyboard:** the firmware does not report its battery over the 2.4 GHz dongle (`0603:0351`, Novatek chip). The keyboard has no battery-check shortcut, and the official configurator only connects over the USB cable, not through the dongle, so there is no battery reading to show.
+- **AULA keyboards on the 2.4 GHz receiver `1A2C:7FFF`** (AULA S98, F3009 and other models: "2.4G Wireless Device"): the vendor channel (interface 2, `FF01:0001`, 65-byte reports, no feature report) is write-only. It carries lighting and handshake frames and answers no query at all, so there is no battery to read over the dongle — this is a property of the firmware, not a missing driver. Connect the keyboard over Bluetooth to see its level (shown via the Bluetooth support when Windows reports one). Details, probes and reproduction steps in [docs/aula_1a2c_7fff.md](docs/aula_1a2c_7fff.md).
 - **Rapoo:** supported VT mice push their status, so a refresh can wait up to 4 seconds per matching interface. Sleeping mice may stay dimmed with their last reading for up to 30 minutes. Support is for Nordic 54L report `07` and legacy `BB` (VT3 Pro, VT1 Pro Max); CH584 report `08`, office MT/M-series mice and other firmware protocols are not covered by this driver.
+- **Solakaka SM809 Pro:** the mouse pushes its status about every 5 s, so the first refresh after start can take up to 5 seconds; later refreshes read the queued reports. The level reads about 10% higher while the cable is plugged in, as the firmware reports it. With the mouse switched off the receiver keeps repeating the last level, which is not shown.
 - **GameSir Cyclone Pro:** the dongle carries no battery level, so it is read from the pad over Bluetooth LE. Pair the pad with Windows once (Settings > Bluetooth & devices > Add device > Bluetooth > `GameSir-Cyclone Pro`), and keep playing through the dongle. The PC needs Bluetooth. The level refreshes every 2 minutes, and there is no percentage while charging. Without pairing, the dongle shows as an Xbox controller at "Full". Details in [docs/gamesir_cyclone_pro.md](docs/gamesir_cyclone_pro.md).
 - **RAWM:** the mouse is asked through its receiver, so a sleeping mouse does not answer; it stays dimmed with its last reading for up to 30 minutes and adds about a second to a refresh while it sleeps. Only the Leviathan V4 on the RAWM HS Receiver (`1915:2346`) is tested; the other models are taken from RAWM HUB's device table. The Leviathan V4 GT and NYX60 (VID `373E`, RAWM HUB 3.0) and the RAWM HS keyboards use other protocols and are not covered.
 - **Flydigi:** this driver targets Vader 5 Pro and Apex 5; Bluetooth and other Flydigi models (for example Apex 6) are not covered. Percentages represent coarse battery levels. Apex 5 was tested on real hardware over the 2.4 GHz receiver and a USB cable; Vader 5 Pro follows SDL and Windows hardware traces.
@@ -499,7 +580,7 @@ protocols. Bluetooth/UPower fallbacks, HeadsetControl and the remaining vendors 
 
 ## How it works
 
-Each vendor driver in [`src/drivers/`](src/drivers) recognises its devices by USB vendor and product ID, and only ever sends read-only battery queries. Unknown devices are never written to. The generic fallbacks (HID battery usage, Bluetooth, XInput, HeadsetControl) only look at devices no vendor driver has claimed.
+Each vendor driver in [`src/drivers/`](src/drivers) recognises its devices by USB vendor and product ID, and only ever sends read-only battery queries. Unknown devices get vendor-protocol frames only from *Try to read unknown devices*, and then only battery queries. The only writes are the opt-in [headset settings](#headset-settings-headsetcontrol-opt-in), sent through HeadsetControl when you click one. The generic fallbacks (HID battery usage, Bluetooth, XInput, HeadsetControl) only look at devices no vendor driver has claimed.
 
 The taskbar widget is a layered child window of `Shell_TrayWnd`, placed left of `TrayNotifyWnd`. If Explorer restarts, it is re-created.
 
@@ -590,6 +671,7 @@ The protocols come from these projects' research:
 - Linux `hid-playstation`: DualShock 4 / DualSense report layout
 - [omarchy-aula-SC580](https://github.com/Crucialjun/omarchy-aula-SC580): AULA SC580 / SC580X vendor protocol
 - RAWM HUB web app ([rawmtech.com/hub.html](https://www.rawmtech.com/hub.html), Hub Web 2.0) and its device table: RAWM mice and the SADES Dagger
+- Bloody Wireless M-Esport Editor (`ESAPI.dll` and embedded `VendorConfig.ini`): Bloody R72 / R73 / R76 / R77 HID protocol, model IDs and PIDs
 - [SDL's Flydigi HID driver](https://github.com/libsdl-org/SDL/blob/main/src/joystick/hidapi/SDL_hidapi_flydigi.c) and [HaloBattery issue #191](https://github.com/HeyOkay/HaloBattery/issues/191): Vader 5 Pro and Apex 5 query framing and battery layout
 - [SDL's 8BitDo HID driver](https://github.com/libsdl-org/SDL/blob/main/src/joystick/hidapi/SDL_hidapi_8bitdo.c): 8BitDo Ultimate 2 battery byte
 - BEITONG iControl (its KP20 and KP40D pages and the KP20 receiver's USB traffic): BEITONG KP20 / KP40D battery query and payload scrambling
