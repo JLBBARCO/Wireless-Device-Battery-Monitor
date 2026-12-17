@@ -22,6 +22,7 @@ BEGIN
     BEGIN
       VALUE "FileDescription", "BatteryHub"
       VALUE "ProductName", "BatteryHub"
+      VALUE "CompanyName", "Krisgfx Development"
       VALUE "FileVersion", WB_VERSION_STRING
       VALUE "ProductVersion", WB_VERSION_STRING
       VALUE "OriginalFilename", "BatteryHub.exe"

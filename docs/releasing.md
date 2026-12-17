@@ -45,6 +45,7 @@ When a GitHub release is published, the automated workflow [`.github/workflows/w
 - **Installer Asset:** Matched via `installers-regex: '\.exe$'` (`BatteryHub-Setup-<version>.exe`).
 - **Prerequisites:** A personal access token with `public_repo` scope must be set in repository secrets as `WINGET_TOKEN`.
 - **Reference:** See [`winget/README.md`](../winget/README.md) for ARP registry mapping details, initial package registration instructions, and architecture notes.
+- **Fork setup and metadata maintenance:** See [`winget-publishing.md`](winget-publishing.md) for token permissions, workflow setup, and the fields that must stay aligned.
 
 ## Changing the key
 

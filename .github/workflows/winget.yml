@@ -4,6 +4,11 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      version:
+        description: Release version to publish (for example, 1.2.3)
+        required: true
+        type: string
 
 jobs:
   publish:
@@ -15,7 +20,9 @@ jobs:
         uses: vedantmgoyal9/winget-releaser@main
         with:
           identifier: krisgfx9.WirelessDeviceBatteryMonitor
-          version: ${{ github.event.release.tag_name }}
+          version: ${{ inputs.version || github.event.release.tag_name }}
           installers-regex: '\.exe$'
           token: ${{ secrets.WINGET_TOKEN }}
-          # Nota: 'fork-user' é intencionalmente omitido para auto-detecção via token
+          fork-user: krisgfx9
+          # Komac updates the existing upstream manifest; keep its AppsAndFeaturesEntries
+          # aligned with installer/BatteryHub.iss (Publisher and ProductCode).

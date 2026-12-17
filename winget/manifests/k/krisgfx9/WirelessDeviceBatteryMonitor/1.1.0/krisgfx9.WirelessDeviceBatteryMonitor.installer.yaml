@@ -17,7 +17,7 @@ Installers:
     InstallerSha256: 0000000000000000000000000000000000000000000000000000000000000000
     AppsAndFeaturesEntries:
       - DisplayName: BatteryHub
-        Publisher: BatteryHub contributors
+        Publisher: Krisgfx Development
         DisplayVersion: 1.1.0
         ProductCode: '{7E0B5C2A-3F4D-4C8E-9B61-2D5A8F1C4E93}_is1'
 ManifestType: installer

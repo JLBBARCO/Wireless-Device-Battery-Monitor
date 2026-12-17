@@ -10,7 +10,7 @@ To ensure WinGet correlates existing installations (made via the standard instal
 
 * **PackageIdentifier:** `krisgfx9.WirelessDeviceBatteryMonitor`
 * **PackageName:** `BatteryHub`
-* **Publisher:** `BatteryHub contributors`
+* **Publisher:** `Krisgfx Development`
 * **InstallerType:** `inno`
 * **ProductCode (Inno AppId + `_is1`):** `{7E0B5C2A-3F4D-4C8E-9B61-2D5A8F1C4E93}_is1`
 * **DisplayName:** `BatteryHub` (static; does not include version strings)
