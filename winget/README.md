@@ -8,7 +8,7 @@ This directory contains the manifests and documentation for publishing and maint
 
 To ensure WinGet correlates existing installations (made via the standard installer or updated via the built-in auto-updater) without version conflicts or duplicate entries, the package manifests mirror the values written by the Inno Setup installer (`installer/BatteryHub.iss`):
 
-* **PackageIdentifier:** `krisgfx9.WirelessDeviceBatteryMonitor`
+* **PackageIdentifier:** `KrisgfxDevelopment.BatteryHub`
 * **PackageName:** `BatteryHub`
 * **Publisher:** `Krisgfx Development`
 * **InstallerType:** `inno`
@@ -29,7 +29,7 @@ The internal auto-updater (`src/update_apply.cpp`) does not perform raw binary r
 The automated GitHub Action (`winget-releaser`) only *updates* existing packages in `microsoft/winget-pkgs`. The package must be registered manually once:
 
 1. Fork [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs).
-2. Copy the manifest folder `winget/manifests/k/krisgfx9/WirelessDeviceBatteryMonitor/<version>` into your fork under `manifests/k/krisgfx9/WirelessDeviceBatteryMonitor/<version>`.
+2. Copy the manifest folder `winget/manifests/k/KrisgfxDevelopment/BatteryHub/<version>` into your fork under `manifests/k/KrisgfxDevelopment/BatteryHub/<version>`.
 3. Set the release URL and update `InstallerSha256` to match the published `BatteryHub-Setup-<version>.exe`.
    * Alternatively, use the official tool:
      ```powershell
@@ -38,11 +38,11 @@ The automated GitHub Action (`winget-releaser`) only *updates* existing packages
 4. Validate the manifests locally:
    ```powershell
    winget settings --enable LocalManifestFiles
-   winget validate --manifest .\winget\manifests\k\krisgfx9\WirelessDeviceBatteryMonitor\<version>
+   winget validate --manifest .\winget\manifests\k\KrisgfxDevelopment\BatteryHub\<version>
    ```
 5. Submit the pull request to `microsoft/winget-pkgs`. Once approved and merged by Microsoft, the package is live and installable via:
    ```cmd
-   winget install krisgfx9.WirelessDeviceBatteryMonitor
+   winget install KrisgfxDevelopment.BatteryHub
    ```
 
 ---

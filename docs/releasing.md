@@ -52,7 +52,7 @@ release", so signing is the step where a malicious upload would be caught.
 
 When a GitHub release is published, the automated workflow [`.github/workflows/winget.yml`](../.github/workflows/winget.yml) submits updated package manifests to [`microsoft/winget-pkgs`](https://github.com/microsoft/winget-pkgs) via the `vedantmgoyal9/winget-releaser` action:
 
-- **Package Identifier:** `krisgfx9.WirelessDeviceBatteryMonitor`
+- **Package Identifier:** `KrisgfxDevelopment.BatteryHub`
 - **Installer Asset:** Matched via `installers-regex: '\.exe$'` (`BatteryHub-Setup-<version>.exe`).
 - **Prerequisites:** A personal access token with `public_repo` scope must be set in repository secrets as `WINGET_TOKEN`.
 - **Reference:** See [`winget/README.md`](../winget/README.md) for ARP registry mapping details, initial package registration instructions, and architecture notes.

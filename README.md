@@ -18,7 +18,7 @@ Battery levels of your wireless mouse, headset, keyboard and controller, right o
 > **Just want it working?** Install via **WinGet**:
 >
 > ```cmd
-> winget install krisgfx9.WirelessDeviceBatteryMonitor
+> winget install KrisgfxDevelopment.BatteryHub
 > ```
 >
 > Or download **[BatteryHub-Setup](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/releases/latest)** from the latest release. Use the per-user installation for setup without administrator rights; see the [installation notes](#install) for unsigned-app warnings and the all-users option.
@@ -366,13 +366,13 @@ These reports cover the listed connection modes and behaviors; battery confirmat
 Install the latest official release directly from your terminal:
 
 ```cmd
-winget install krisgfx9.WirelessDeviceBatteryMonitor
+winget install KrisgfxDevelopment.BatteryHub
 ```
 
 To update an existing installation later:
 
 ```cmd
-winget upgrade krisgfx9.WirelessDeviceBatteryMonitor
+winget upgrade KrisgfxDevelopment.BatteryHub
 ```
 
 ### Manual Installation

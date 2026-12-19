@@ -19,7 +19,7 @@ jobs:
       - name: Submit to winget-pkgs
         uses: vedantmgoyal9/winget-releaser@main
         with:
-          identifier: krisgfx9.WirelessDeviceBatteryMonitor
+          identifier: KrisgfxDevelopment.BatteryHub
           version: ${{ inputs.version || github.event.release.tag_name }}
           installers-regex: '\.exe$'
           token: ${{ secrets.WINGET_TOKEN }}

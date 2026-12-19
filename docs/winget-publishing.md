@@ -1,7 +1,7 @@
 # Publishing BatteryHub to WinGet
 
 This guide covers the automated release workflow for the official package
-`krisgfx9.WirelessDeviceBatteryMonitor`. The workflow uses
+`KrisgfxDevelopment.BatteryHub`. The workflow uses
 [`vedantmgoyal9/winget-releaser`](https://github.com/vedantmgoyal9/winget-releaser), which invokes Komac to update the existing package in `microsoft/winget-pkgs` and open a pull request.
 
 ## One-time setup
@@ -16,7 +16,7 @@ The action also uses the workflow's built-in `GITHUB_TOKEN` for operations in th
 
 | Value | Current value | Update these locations together |
 | --- | --- | --- |
-| Package identifier | `krisgfx9.WirelessDeviceBatteryMonitor` | `identifier` in `.github/workflows/winget.yml`; all three manifest files under `winget/manifests/k/krisgfx9/WirelessDeviceBatteryMonitor/`; the manifest directory path and this guide |
+| Package identifier | `KrisgfxDevelopment.BatteryHub` | `identifier` in `.github/workflows/winget.yml`; all three manifest files under `winget/manifests/k/KrisgfxDevelopment/BatteryHub/`; the manifest directory path and this guide |
 | Publisher | `Krisgfx Development` | `AppPublisher` in `installer/BatteryHub.iss`; `CompanyName` in `res/app.rc`; `Publisher` in the default-locale manifest; `AppsAndFeaturesEntries[].Publisher` in the installer manifest |
 | Inno Setup AppId | `{7E0B5C2A-3F4D-4C8E-9B61-2D5A8F1C4E93}` | `AppId` in `installer/BatteryHub.iss`; `AppsAndFeaturesEntries[].ProductCode` in the installer manifest must be that GUID plus `_is1` |
 
@@ -44,10 +44,10 @@ The workflow `.github/workflows/winget.yml` runs when a GitHub release is publis
 
    ```powershell
    winget source update
-   winget list --id krisgfx9.WirelessDeviceBatteryMonitor --exact
+   winget list --id KrisgfxDevelopment.BatteryHub --exact
    winget list --name BatteryHub
    ```
 
-   Confirm the installed entry reports the expected package ID and publisher, and that the installed Inno Setup product code matches the manifest. The name-only query helps reveal similarly named entries; it is not by itself proof that WinGet selected the right package. For a clean install check, use `winget install --id krisgfx9.WirelessDeviceBatteryMonitor --exact` on a machine where BatteryHub is not already installed.
+   Confirm the installed entry reports the expected package ID and publisher, and that the installed Inno Setup product code matches the manifest. The name-only query helps reveal similarly named entries; it is not by itself proof that WinGet selected the right package. For a clean install check, use `winget install --id KrisgfxDevelopment.BatteryHub --exact` on a machine where BatteryHub is not already installed.
 
 The repository guard in the workflow intentionally limits publication to `krisgfx9/Wireless-Device-Battery-Monitor`; a fork must adjust that guard, package metadata, fork owner, and secret setup before it can publish independently.

@@ -20,7 +20,7 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "BatteryHub contributors"
+      VALUE "CompanyName", "Krisgfx Development"
       VALUE "FileDescription", "BatteryHub"
       VALUE "InternalName", "BatteryHub"
       VALUE "LegalCopyright", "Copyright (C) 2026 BatteryHub contributors"
